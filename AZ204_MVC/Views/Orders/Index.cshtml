@@ -1,0 +1,57 @@
+@using Microsoft.FeatureManagement
+@model IEnumerable<AZ204_MVC.Models.Order>
+@inject IFeatureManager FeatureManager
+
+@{
+    ViewData["Title"] = "Orders";
+}
+
+<h1>Orders</h1>
+@if(!string.IsNullOrEmpty( ViewBag.BannerMessage ))
+{
+    <h3>@ViewBag.BannerMessage</h3>
+}
+@if(await FeatureManager.IsEnabledAsync("ShowDiscountBanner"))
+{
+    <div style="padding: 10px; border: 1px solid #ccc; margin-bottom: 10px">
+        Discount Week: Use code IPH-001213 for 20% off
+    </div>
+}
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Email</th>
+            <th>Course</th>
+            <th>Amount</th>
+            <th>Order Date</th>
+            <th>Notes</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.OrderId</td>
+            <td>@item.Customer</td>
+            <td>@item.Email</td>
+            <td>@item.Course</td>
+            <td>@item.Amount.ToString("C")</td>
+            <td>@item.OrderDateUTC.ToString("yyyy-MM-dd HH:mm") UTC</td>
+                <td>
+                    @item.Notes
+                </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.OrderId" class="btn btn-sm btn-warning">Edit</a>
+                <a asp-action="Details" asp-route-id="@item.OrderId" class="btn btn-sm btn-info">Details</a>
+                <a asp-action="Delete" asp-route-id="@item.OrderId" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+            
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AZ204_MVC/AZ204_MVC.csproj" />
+  <Project Path="AzureFunctionApp/AzureFunctionApp.csproj" Id="616194be-8d77-4138-bef2-b0980717285b" />
+</Solution>
